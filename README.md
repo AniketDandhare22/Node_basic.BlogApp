@@ -40,14 +40,13 @@ Users can **sign up, login, upload avatars, create posts**, and see their posts 
 ---
 
 ## Installation
-
-1. Clone the repo:__
+### 1. Clone the repo:__
 - git clone https://github.com/AniketDandhare22/Node_basic.BlogApp.git
 
-## Install dependencies:
+### 2. Install dependencies:
 - npm install
 - Create uploads folder for avatars:
 - mkdir -p uploads/avatars
-## Run the app:
--node App.js
--Open http://localhost:5500 in your browser.
+### 3. Run the app:
+- node App.js
+- Open http://localhost:5500 in your browser.
