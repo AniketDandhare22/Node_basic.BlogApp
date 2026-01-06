@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>APP</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-zinc-950 text-white p-10">
+    <div class="flex justify-between">
+        <h2 class="text-blue-400 text-xl font-bold mb-5">🙏 Welcome <%=user%></h2>
+        <a class="text-lg h-10 bg-blue-500 hover:bg-red-500 rounded p-1 px-2 mx-2" href="/logout">logout</a>
+    </div>
+    <div class="flex gap-4 items-center m-2 mb-10">
+        <a href="/setting" class="h-12 w-12 rounded-full overflow-hidden border-2 border-transparent hover:border-blue-500">
+            <img src="/images/uploads/<%= Aimg %>" alt="loading" 
+                class="h-full w-full object-cover object-center">
+        </a>
+        <p class="text-xl text-zinc-400 font-semibold">Hello, <%=user %> 👋🏻</p>
+
+    </div>
+
+    <form method="POST" action="/create/post" class="border-zinc-900 border p-4 rounded w-full md:w-3/5 lg:w-3/5">
+        <label>
+            Blog Title
+            <input 
+                type="text" 
+                name="title" 
+                placeholder="Enter title" 
+                class="block text-white w-full mt-1 border  border-zinc-600 rounded p-1"
+                required
+            >
+        </label>
+
+        <br>
+
+        <label>
+            Content
+            <textarea 
+                name="details" 
+                rows="4" 
+                placeholder="Enter details" 
+                class="block text-white w-full mt-1 border border-zinc-600 rounded p-1"
+                required
+            ></textarea>
+        </label>
+
+        <br>
+
+        <button type="submit" class="w-50 rounded m-2 p-1 hover:bg-blue-700 active:bg-blue-800  bg-blue-600">
+            Post
+        </button>
+    </form>
+
+    <!-- Post Display Section -->
+     <div class="flex justify-between mt-10">
+        <h2 class=" text-blue-400 text-xl font-bold ">Your Post</h2>
+        <p class="text-lg text-zinc-400 mx-2 bg-blue-500/20 p-1 px-2 rounded" ><%=content.posts.length%> posts</p>
+     </div>
+
+    <div id="notes-container" class="mt-4 flex flex-wrap space-y-3 gap-2">
+        <!-- Duplicate this card via EJS logic later -->
+        <% if (Array.isArray(content.posts) && content.posts.length > 0) { %>
+            <% content.posts.forEach((e)=>{%>
+                <div class="bg-zinc-800 p-3 rounded h-30  w-full md:w-1/2 lg:w-3/10">
+                    <h3 class="font-bold line-clamp-1 break-word"><%= e.title%></h3>
+                    <p class="text-sm text-zinc-300 line-clamp-2 break-words mb-3">
+                        <%= e.postdetail %>
+                    </p>
+                    <div class="flex flex-row justify-between items-">
+                        <a class="text-blue-300" href="#">Read more....</a>
+                        <a class="mr-5 text-blue-400" href="#">Edit</a>
+                    </div>
+                </div>  
+                <%})%>
+         <%}else{%>     
+            <p class="w-full px-3 active:scale-95 text-zinc-500"> No Notes</p>  
+        <%}%>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-zinc-950 text-white p-10">
+    <div class="flex justify-between">
+        <h2 class="text-blue-400 text-xl font-bold mb-5">Upload new Avatar</h2>
+        <a class="text-lg h-10 bg-blue-500 hover:bg-red-500 rounded p-1 px-2 mx-2" href="/logout">logout</a>
+    </div>
+    <form method="POST" autocomplete="off" enctype="multipart/form-data" action="/profile/change" class="border-zinc-900 border p-4 rounded w-full md:w-3/5 lg:w-2/5 mt-3">
+        <input type="file" name="image" class="bg-white text-black p-1 rounded active:scale-95">
+        <button type="submit" class="w-50 rounded m-2 p-1 hover:bg-blue-700 active:bg-blue-800  bg-blue-600">
+            Upload
+        </button>
+    </form>
+</body>
+</html>
